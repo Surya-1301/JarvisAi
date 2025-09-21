@@ -1,0 +1,25 @@
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Assistant Configuration
+ASSISTANT_NAME = os.getenv('ASSISTANT_NAME', 'jarvis')
+
+# API Keys
+PICOVOICE_ACCESS_KEY = os.getenv('PICOVOICE_ACCESS_KEY')
+GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
+COPILOT_TOKEN = os.getenv('COPILOT_TOKEN')
+
+# Database Configuration
+DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///jarvis.db')
+
+# Audio Configuration
+AUDIO_DEVICE_INDEX = int(os.getenv('AUDIO_DEVICE_INDEX', '0'))
+SAMPLE_RATE = int(os.getenv('SAMPLE_RATE', '16000'))
+CHANNELS = int(os.getenv('CHANNELS', '1'))
+
+# Logging Configuration
+LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
+LOG_FILE = os.getenv('LOG_FILE', 'jarvis.log')

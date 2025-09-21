@@ -1,0 +1,347 @@
+/* Jarvis modern UI - glassmorphism */
+:root{
+  --bg-start:#0f1020;
+  --bg-end:#0b1228;
+  --glass-bg:rgba(255,255,255,0.08);
+  --glass-stroke:rgba(255,255,255,0.12);
+  --text:#e8eefc;
+  --muted:#a7b1c8;
+  --accent:#4da3ff;
+  --accent-2:#6e7dff;
+  --danger:#ff5f6d;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 20% -10%, #15204a 0%, transparent 60%),
+              radial-gradient(1200px 800px at 120% 10%, #1b2a64 0%, transparent 55%),
+              linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  background-attachment: fixed;
+}
+.container{
+  display:flex; align-items:center; justify-content:center;
+  min-height:100%; padding:24px;
+}
+.shell{
+  width:min(1100px, 100%);
+  display:grid; grid-template-rows:auto 1fr auto; gap:16px;
+}
+.header{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav{display:flex; gap:28px; align-items:center}
+.nav-link{color:var(--muted); text-decoration:none; font-size:15px}
+.nav-link:hover{color:var(--text)}
+.btn.btn-outline{background:transparent; border-color:var(--glass-stroke)}
+.btn.btn-outline:hover{border-color:rgba(255,255,255,0.25)}
+.brand, .brand:link, .brand:visited{
+  display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:0.5px;
+  color:var(--text); text-decoration:none;
+}
+.brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 18px var(--accent)}
+.header .controls{display:flex; gap:12px; align-items:center}
+.select{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  padding:10px 40px 10px 12px; border-radius:10px; color:var(--text);
+  background:var(--glass-bg); border:1px solid var(--glass-stroke);
+  outline:none; backdrop-filter:blur(10px);
+}
+.select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(77,163,255,0.2)}
+.badge{font-size:12px; color:var(--muted)}
+
+/* Landing hero */
+.hero{
+  padding:48px; display:flex; align-items:center; justify-content:center;
+  min-height:50vh;
+}
+.hero-inner{max-width:900px; text-align:center}
+.hero-title{font-size: clamp(32px, 6vw, 60px); line-height:1.1; margin:0 0 16px}
+.hero-sub{color:var(--muted); font-size: clamp(16px, 2.5vw, 20px); margin:0 0 24px}
+.hero-cta{display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap}
+.hero-secondary{padding:24px; text-align:center}
+
+/* hero styles removed - normal chat UI in use */
+
+.panel{
+  display:grid; grid-template-columns: 1fr; gap:16px;
+}
+
+/* Two-column layout for chat and upload side-by-side */
+.panel.two-column{
+  grid-template-columns: 1fr; /* always single-column for normal chat UI */
+}
+.panel.two-column .col{padding:0}
+.panel.two-column .chat-col{order:1}
+.panel.two-column .upload-col{order:2; display:none} /* hide upload column in single-column chat view */
+
+/* keep upload-area styles if someone shows the panel later */
+.upload-area{ padding:40px 30px; border-style:dotted; opacity:0.95 }
+
+.card{
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+.sidebar{padding:16px}
+.section-title{font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:8px}
+.kv{display:grid; grid-template-columns: 100px 1fr; gap:6px; align-items:center; font-size:14px; color:var(--muted)}
+.kv strong{color:var(--text); font-weight:600}
+
+.chat{
+  display:grid; grid-template-rows: 1fr auto; height:70vh; min-height:480px;
+}
+.messages{padding:16px; overflow:auto; scroll-behavior:smooth}
+.messages{ position: relative; }
+.message{max-width: 85%; padding:12px 14px; border-radius:12px; margin:8px 0; line-height:1.5}
+.message.user{margin-left:auto; background:linear-gradient(135deg, rgba(77,163,255,0.25), rgba(110,125,255,0.25)); border:1px solid rgba(109,146,255,0.35)}
+.message.assistant{margin-right:auto; background:rgba(255,255,255,0.05); border:1px solid var(--glass-stroke)}
+
+/* Assistant formatted content */
+.message.assistant .assistant-paragraph{margin:8px 0; color:var(--muted);}
+.message.assistant strong{color:var(--text)}
+.message.assistant .inline-code{background:rgba(0,0,0,0.25); padding:2px 6px; border-radius:6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; font-size:13px; color: #f1f5f9}
+.assistant-list{margin:8px 0 12px 18px; color:var(--muted)}
+.assistant-list li{margin:6px 0}
+.assistant-code{background:#071029; border-radius:8px; padding:12px; overflow:auto; margin:12px 0; border:1px solid rgba(255,255,255,0.04)}
+.assistant-code code{color:#dbeafe; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; font-size:13px;}
+
+
+/* Centered startup placeholder inside chat messages */
+.startup-placeholder{
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  padding: 24px;
+  opacity: 0.95;
+}
+
+.inputbar{display:flex; gap:8px; padding:12px; border-top:1px solid var(--glass-stroke)}
+.input{
+  flex:1; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,0.06);
+  border:1px solid var(--glass-stroke); color:var(--text); outline:none;
+}
+.input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(77,163,255,0.18)}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid var(--glass-stroke); background:rgba(255,255,255,0.06); color:var(--text); cursor:pointer}
+.btn:link, .btn:visited{color:var(--text); text-decoration:none}
+.btn#mic, .btn#speak, #uploadInlineBtn{padding:10px 12px; min-width:44px; justify-content:center}
+.inputbar .btn{padding:8px 10px}
+.btn.primary{background:linear-gradient(135deg, rgba(77,163,255,0.25), rgba(110,125,255,0.25)); border-color:rgba(109,146,255,0.35)}
+.btn:disabled{opacity:0.6; cursor:not-allowed}
+
+.footer{display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:12px; padding:8px}
+.link{color:var(--muted); text-decoration:none}
+.link:hover{color:var(--text)}
+
+/* Upload section styles */
+.upload-section{
+  margin-bottom: 16px;
+  height: auto;
+}
+.upload-controls{
+  margin-bottom: 16px;
+}
+.upload-area{
+  border: 2px dashed var(--glass-stroke);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 12px;
+}
+.upload-area:hover, .upload-area.dragover{
+  border-color: var(--accent);
+  background: rgba(77,163,255,0.05);
+}
+
+/* Brief pulse highlight when inline upload button is clicked */
+.upload-area.pulse{
+  animation: pulseHighlight 1.0s ease-in-out;
+}
+@keyframes pulseHighlight{
+  0%{ box-shadow: 0 0 0 0 rgba(77,163,255,0.0); }
+  40%{ box-shadow: 0 0 0 8px rgba(77,163,255,0.06); }
+  100%{ box-shadow: 0 0 0 0 rgba(77,163,255,0.0); }
+}
+.upload-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.upload-icon{
+  font-size: 32px;
+  opacity: 0.7;
+}
+.upload-text{
+  color: var(--text);
+}
+.upload-text small{
+  color: var(--muted);
+  font-size: 12px;
+}
+.upload-actions{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.upload-status{
+  font-size: 14px;
+  color: var(--muted);
+}
+.upload-status.success{
+  color: #4ade80;
+}
+.upload-status.error{
+  color: var(--danger);
+}
+.upload-status.processing{
+  color: var(--accent);
+}
+
+.search-controls{
+  border-top: 1px solid var(--glass-stroke);
+  padding-top: 16px;
+}
+.search-bar{
+  padding: 0;
+  border: none;
+}
+.search-results{
+  margin-top: 16px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.search-result{
+  padding: 12px;
+  border-bottom: 1px solid var(--glass-stroke);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.03);
+}
+.search-result:last-child{
+  border-bottom: none;
+  margin-bottom: 0;
+}
+.result-filename{
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.result-meta{
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.result-snippet{
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+  background: rgba(255,255,255,0.02);
+  padding: 8px;
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+.file-list{
+  display: grid;
+  gap: 8px;
+}
+.file-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  border: 1px solid var(--glass-stroke);
+}
+.file-info{
+  flex: 1;
+}
+.file-name{
+  font-weight: 500;
+  color: var(--text);
+}
+.file-details{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.file-actions{
+  display: flex;
+  gap: 6px;
+}
+.btn-small{
+  padding: 6px 10px;
+  font-size: 12px;
+  min-width: auto;
+}
+.progress-bar{
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+/* small helper */
+.hidden{display:none!important}
+.loading{opacity:0.6; pointer-events:none}
+
+/* auth */
+.auth-card{max-width:480px; margin:80px auto; padding:24px; text-align:center}
+.auth-actions{display:grid; gap:12px; margin:16px 0}
+.auth-actions .btn{width:100%; justify-content:center; padding:14px 20px; border-radius:999px; font-size:16px}
+.header-actions{display:flex; align-items:center; gap:12px}
+
+/* admin */
+.table-wrap{overflow:auto}
+.table{width:100%; border-collapse:collapse; font-size:14px}
+.table th, .table td{padding:10px 12px; border-bottom:1px solid var(--glass-stroke); text-align:left}
+.table thead th{color:var(--muted); font-weight:600; text-transform:uppercase; font-size:12px}
+.table tr:hover td{background:rgba(255,255,255,0.03)}
+
+/* Admin file management */
+.file-stats{
+  margin-bottom: 24px;
+}
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+}
+.stat-item{
+  text-align: center;
+  padding: 16px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  border: 1px solid var(--glass-stroke);
+}
+.stat-number{
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.stat-label{
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.admin-file-results{
+  margin-top: 16px;
+}
