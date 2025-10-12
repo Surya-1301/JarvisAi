@@ -23,7 +23,7 @@ Jarvis now supports comprehensive file upload and text extraction capabilities:
 See [FILE_UPLOAD_GUIDE.md](FILE_UPLOAD_GUIDE.md) for detailed documentation.
 
 <p align="center">
-  <a href="https://jarvis-ai-ftti.onrender.com/">
+  <a href="https://jarvisai-f42y.onrender.com//">
     <img src="https://img.shields.io/badge/View Demo-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
   </a>
 </p>
