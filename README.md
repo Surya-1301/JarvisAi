@@ -1,4 +1,4 @@
-# Jarvis 2025
+# Jarvis AI
 
 A modern AI assistant with two modes:
 
@@ -6,6 +6,11 @@ A modern AI assistant with two modes:
 2. **Desktop Assistant** (Eel): Local UI with hotword detection and OS automation
 
 This README reflects the current codebase layout and how to run both modes.
+<p align="center">
+  <a href="https://jarvisai-f42y.onrender.com//">
+    <img src="https://img.shields.io/badge/View Demo-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
+  </a>
+</p>
 
 ## 🆕 File Upload & Processing Features
 
@@ -22,11 +27,6 @@ Jarvis now supports comprehensive file upload and text extraction capabilities:
 
 See [FILE_UPLOAD_GUIDE.md](FILE_UPLOAD_GUIDE.md) for detailed documentation.
 
-<p align="center">
-  <a href="https://jarvisai-f42y.onrender.com//">
-    <img src="https://img.shields.io/badge/View Demo-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-</p>
 
 ## Quick Start (Web App)
 
